@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+secrets/
+.env
+.env.*
+!.env.example
+.DS_Store
+dist-app
+test/apply/out/

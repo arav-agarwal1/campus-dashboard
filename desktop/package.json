@@ -1,0 +1,7 @@
+{
+  "name": "college-dashboard-desktop",
+  "productName": "College Dashboard",
+  "version": "0.1.0",
+  "main": "main.mjs",
+  "type": "module"
+}

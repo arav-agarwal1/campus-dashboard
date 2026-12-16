@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Careers | Acme Robotics</title>
+<style>
+  body { font-family: Georgia, serif; background: #eef1f5; margin: 0; color: #222; }
+  .wrap { max-width: 620px; margin: 30px auto; background: #fff; padding: 28px; border-radius: 10px; }
+  h2 { margin-top: 0; }
+  .row { margin-bottom: 16px; }
+  .row .lbl { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea { width: 100%; box-sizing: border-box; padding: 9px; font-size: 14px; border: 1px solid #bbb; border-radius: 4px; }
+  .bad { border-color: #c0392b !important; }
+  .msg { color: #c0392b; font-size: 12px; }
+  .opts label { margin-right: 14px; font-size: 14px; }
+  button.go { background: #0b6b3a; color: #fff; padding: 11px 26px; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; }
+  #top-err { display: none; color: #c0392b; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Join Acme Robotics</h2>
+  <p>Software Engineering Intern &mdash; Summer 2027 (Atlanta)</p>
+  <div id="top-err">Some required answers are missing.</div>
+  <form id="careers-form" action="/submit/generic" method="post" enctype="multipart/form-data" novalidate>
+    <div class="row"><input type="text" name="fullname" placeholder="Full name *" required></div>
+    <div class="row"><input type="email" name="e" placeholder="Email address *" required></div>
+    <div class="row"><input type="tel" name="tel" placeholder="Phone"></div>
+    <div class="row">
+      <label class="lbl" for="uni">University</label>
+      <input type="text" id="uni" name="university">
+    </div>
+    <div class="row">
+      <span class="lbl">Graduation year *</span>
+      <select name="gradyr" required>
+        <option value="">-- choose --</option>
+        <option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option>
+      </select>
+    </div>
+    <div class="row">
+      <label class="lbl" for="cv">Resume/CV *</label>
+      <input type="file" id="cv" name="cv" required accept=".pdf,.doc,.docx">
+    </div>
+    <div class="row"><input type="url" name="link" placeholder="Portfolio or GitHub"></div>
+    <div class="row" data-radio="over18">
+      <p class="lbl" style="margin:0 0 4px">Are you 18 or older? *</p>
+      <div class="opts">
+        <label><input type="radio" name="over18" value="yes"> Yes</label>
+        <label><input type="radio" name="over18" value="no"> No</label>
+      </div>
+    </div>
+    <div class="row">
+      <label class="lbl" for="proj">Tell us about a project you're proud of *</label>
+      <textarea id="proj" name="project" rows="5" required></textarea>
+    </div>
+    <button>Apply</button>
+  </form>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('careers-form');
+  form.addEventListener('submit', function (e) {
+    form.querySelectorAll('.bad').forEach(function (n) { n.classList.remove('bad'); });
+    form.querySelectorAll('.msg').forEach(function (n) { n.remove(); });
+    var bad = 0;
+    function flag(el, host) {
+      el.classList.add('bad'); bad++;
+      var m = document.createElement('div'); m.className = 'msg'; m.textContent = 'This is required.'; (host || el.parentNode).appendChild(m);
+    }
+    form.querySelectorAll('[required]').forEach(function (el) {
+      if (el.type === 'file' ? !el.files.length : !el.value.trim()) flag(el);
+    });
+    if (!form.querySelector('input[name=over18]:checked')) flag(form.querySelector('[data-radio]'), form.querySelector('[data-radio]'));
+    var em = form.elements['e'];
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) flag(em);
+    if (bad) { e.preventDefault(); document.getElementById('top-err').style.display = 'block'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for Software Engineering Intern at Acme Robotics</title>
+<style>
+  body { font-family: "Inter", system-ui, sans-serif; color: #1f2937; margin: 0; background: #f9fafb; }
+  .app-wrapper { max-width: 700px; margin: 0 auto; padding: 32px 20px; }
+  .job__title h1 { font-size: 28px; margin: 0 0 4px; }
+  .job__location { color: #6b7280; margin-bottom: 24px; }
+  .application--form { background: #fff; padding: 24px; border: 1px solid #e5e7eb; border-radius: 8px; }
+  .application--questions .section-title { margin: 28px 0 8px; font-size: 18px; }
+  .input-wrapper, .select__container, .file-upload { margin-bottom: 20px; }
+  .label { display: block; font-weight: 500; font-size: 14px; margin-bottom: 6px; }
+  .label .required { color: #dc2626; margin-left: 2px; }
+  input.input, textarea.input { width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 14px; border: 1px solid #9ca3af; border-radius: 4px; }
+  .select-shell { position: relative; }
+  .select__control { display: flex; align-items: center; border: 1px solid #9ca3af; border-radius: 4px; background: #fff; min-height: 38px; padding: 0 8px; cursor: text; }
+  .select__control--is-focused { border-color: #2563eb; box-shadow: 0 0 0 1px #2563eb; }
+  .select__value-container { flex: 1; position: relative; display: flex; align-items: center; }
+  .select__single-value { position: absolute; pointer-events: none; }
+  .select__placeholder { color: #9ca3af; position: absolute; pointer-events: none; }
+  .select__input { border: 0; outline: 0; width: 100%; font-size: 14px; background: transparent; padding: 6px 0; }
+  .select__indicator { color: #6b7280; padding: 0 4px; user-select: none; }
+  .select__menu { position: absolute; z-index: 10; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 4px; max-height: 220px; overflow: auto; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .select__option { padding: 8px 12px; cursor: pointer; font-size: 14px; }
+  .select__option--is-focused { background: #dbeafe; }
+  .select__option--is-selected { background: #2563eb; color: #fff; }
+  .select__no-options { padding: 8px 12px; color: #6b7280; }
+  .helper-text--error { color: #dc2626; font-size: 12px; margin-top: 4px; }
+  .has-error .select__control, .has-error input.input, .has-error textarea.input { border-color: #dc2626; }
+  .file-upload .btn { border: 1px solid #9ca3af; background: #fff; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  .file-upload__name { margin-left: 8px; font-size: 13px; color: #374151; }
+  .btn--submit { background: #2563eb; color: #fff; border: 0; padding: 12px 22px; font-size: 16px; border-radius: 6px; cursor: pointer; }
+  #form-error { display: none; background: #fef2f2; border: 1px solid #dc2626; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 16px; }
+  #confirmation { display: none; text-align: center; padding: 60px 0; }
+</style>
+</head>
+<body>
+<div class="app-wrapper" id="app">
+  <div class="job__title"><h1>Software Engineering Intern, Summer 2027</h1></div>
+  <div class="job__location">Atlanta, GA</div>
+
+  <div id="confirmation" role="status"><h2>Thank you for applying</h2><p>Your application to Acme Robotics has been submitted.</p></div>
+
+  <div class="application--form" id="application-form-wrap">
+    <div id="form-error" role="alert">Please correct the highlighted fields.</div>
+    <form id="application-form" novalidate>
+      <div class="application--questions">
+        <h3 class="section-title">Apply for this job</h3>
+        <p style="font-size:13px;color:#6b7280">* indicates a required field</p>
+
+        <div class="input-wrapper" data-field="first_name">
+          <label for="first_name" class="label">First Name<span class="required">*</span></label>
+          <input id="first_name" name="first_name" type="text" class="input input--text" aria-required="true" autocomplete="given-name" required>
+        </div>
+        <div class="input-wrapper" data-field="last_name">
+          <label for="last_name" class="label">Last Name<span class="required">*</span></label>
+          <input id="last_name" name="last_name" type="text" class="input input--text" aria-required="true" autocomplete="family-name" required>
+        </div>
+        <div class="input-wrapper" data-field="email">
+          <label for="email" class="label">Email<span class="required">*</span></label>
+          <input id="email" name="email" type="text" class="input input--text" aria-required="true" autocomplete="email" required>
+        </div>
+        <div class="input-wrapper" data-field="phone">
+          <label for="phone" class="label">Phone<span class="required">*</span></label>
+          <input id="phone" name="phone" type="tel" class="input input--text" aria-required="true" autocomplete="tel" required>
+        </div>
+
+        <div class="file-upload" data-field="resume">
+          <label class="label" id="upload-label-resume" for="resume">Resume/CV<span class="required">*</span></label>
+          <button type="button" class="btn" data-source="attach" id="attach-resume">Attach</button>
+          <span class="file-upload__name" id="resume-name"></span>
+          <input id="resume" name="resume" type="file" aria-required="true" accept=".pdf,.doc,.docx,.txt,.rtf" style="display:none">
+        </div>
+        <div class="file-upload" data-field="cover_letter">
+          <label class="label" id="upload-label-cover_letter" for="cover_letter">Cover Letter</label>
+          <button type="button" class="btn" data-source="attach" id="attach-cover_letter">Attach</button>
+          <span class="file-upload__name" id="cover_letter-name"></span>
+          <input id="cover_letter" name="cover_letter" type="file" accept=".pdf,.doc,.docx,.txt,.rtf" style="display:none">
+        </div>
+
+        <div class="input-wrapper" data-field="linkedin">
+          <label for="question_9001" class="label">LinkedIn Profile</label>
+          <input id="question_9001" name="question_9001" type="text" class="input input--text">
+        </div>
+
+        <div class="select__container" data-field="question_9002" data-required="true"
+             data-options='["Yes","No"]'>
+          <label id="question_9002-label" for="question_9002" class="label select__label">Are you legally authorized to work in the United States?<span class="required">*</span></label>
+        </div>
+        <div class="select__container" data-field="question_9003" data-required="true"
+             data-options='["Yes","No"]'>
+          <label id="question_9003-label" for="question_9003" class="label select__label">Do you require sponsorship for employment visa status now or in the future?<span class="required">*</span></label>
+        </div>
+        <div class="select__container" data-field="question_9004" data-required="true"
+             data-options='["LinkedIn","Handshake","Company website","Referral","Career fair","Job board","Other"]'>
+          <label id="question_9004-label" for="question_9004" class="label select__label">How did you hear about this job?<span class="required">*</span></label>
+        </div>
+        <div class="select__container" data-field="school--0" data-required="true"
+             data-options='["Example State University","Example Community College","Sample University","Other"]'>
+          <label id="school--0-label" for="school--0" class="label select__label">School<span class="required">*</span></label>
+        </div>
+        <div class="select__container" data-field="degree--0" data-required="true"
+             data-options='["High School","Associate&#39;s Degree","Bachelor&#39;s Degree","Master&#39;s Degree","Doctor of Philosophy (Ph.D.)","Other"]'>
+          <label id="degree--0-label" for="degree--0" class="label select__label">Degree<span class="required">*</span></label>
+        </div>
+
+        <div class="input-wrapper" data-field="question_9005" data-required="true">
+          <label for="question_9005" class="label">Why do you want to work at Acme Robotics?<span class="required">*</span></label>
+          <textarea id="question_9005" name="question_9005" class="input" rows="4" aria-required="true" required></textarea>
+        </div>
+
+        <h3 class="section-title">U.S. Equal Employment Opportunity Information</h3>
+        <p style="font-size:13px;color:#6b7280">Completion of this section is voluntary and will not affect your application.</p>
+        <div class="select__container" data-field="gender" data-options='["Male","Female","Non-binary","Decline To Self Identify"]'>
+          <label id="gender-label" for="gender" class="label select__label">Gender</label>
+        </div>
+        <div class="select__container" data-field="hispanic_ethnicity" data-options='["Yes","No","Decline To Self Identify"]'>
+          <label id="hispanic_ethnicity-label" for="hispanic_ethnicity" class="label select__label">Are you Hispanic/Latino?</label>
+        </div>
+        <div class="select__container" data-field="race" data-options='["American Indian or Alaska Native","Asian","Black or African American","Native Hawaiian or Other Pacific Islander","White","Two or More Races","Decline To Self Identify"]'>
+          <label id="race-label" for="race" class="label select__label">Race</label>
+        </div>
+        <div class="select__container" data-field="veteran_status" data-options='["I am not a protected veteran","I identify as one or more of the classifications of protected veteran","Decline To Self Identify"]'>
+          <label id="veteran_status-label" for="veteran_status" class="label select__label">Veteran Status</label>
+        </div>
+        <div class="select__container" data-field="disability_status" data-options='["Yes, I have a disability, or have had one in the past","No, I do not have a disability and have not had one in the past","I do not want to answer"]'>
+          <label id="disability_status-label" for="disability_status" class="label select__label">Disability Status</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--submit" id="submit-application">Submit application</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var combos = {}; // field -> {value, input, hidden}
+
+  function buildCombo(container) {
+    var field = container.dataset.field;
+    var options = JSON.parse(container.dataset.options);
+    var state = { value: '', open: false, focusIdx: 0, query: '' };
+    var shell = document.createElement('div'); shell.className = 'select-shell remix-css';
+    shell.innerHTML =
+      '<div class="select__control" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="react-select-' + field + '-listbox">' +
+        '<div class="select__value-container">' +
+          '<div class="select__placeholder">Select...</div>' +
+          '<div class="select__single-value" style="display:none"></div>' +
+          '<input class="select__input" id="' + field + '" type="text" autocomplete="off" aria-autocomplete="list" aria-labelledby="' + field + '-label" ' +
+            (container.dataset.required ? 'aria-required="true"' : '') + ' value="">' +
+        '</div>' +
+        '<div class="select__indicator">&#9662;</div>' +
+      '</div>';
+    var hidden = document.createElement('input'); hidden.type = 'hidden'; hidden.name = field; // react-select's requiredInput-style hidden value
+    shell.appendChild(hidden);
+    container.appendChild(shell);
+
+    var control = shell.querySelector('.select__control');
+    var input = shell.querySelector('input.select__input');
+    var single = shell.querySelector('.select__single-value');
+    var ph = shell.querySelector('.select__placeholder');
+    var menu = null;
+
+    function filtered() {
+      var q = state.query.toLowerCase();
+      return options.filter(function (o) { return !q || o.toLowerCase().indexOf(q) !== -1; });
+    }
+    function renderMenu() {
+      if (menu) menu.remove();
+      menu = null;
+      if (!state.open) { control.setAttribute('aria-expanded', 'false'); return; }
+      control.setAttribute('aria-expanded', 'true');
+      menu = document.createElement('div');
+      menu.className = 'select__menu'; menu.setAttribute('role', 'listbox'); menu.id = 'react-select-' + field + '-listbox';
+      var list = filtered();
+      if (!list.length) { menu.innerHTML = '<div class="select__no-options">No options</div>'; }
+      list.forEach(function (o, i) {
+        var d = document.createElement('div');
+        d.className = 'select__option' + (i === state.focusIdx ? ' select__option--is-focused' : '') + (o === state.value ? ' select__option--is-selected' : '');
+        d.setAttribute('role', 'option'); d.id = 'react-select-' + field + '-option-' + i;
+        d.setAttribute('aria-selected', o === state.value ? 'true' : 'false');
+        d.textContent = o;
+        d.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep input focus like react-select
+        d.addEventListener('click', function () { choose(o); });
+        menu.appendChild(d);
+      });
+      shell.appendChild(menu);
+    }
+    function choose(o) {
+      state.value = o; state.open = false; state.query = ''; input.value = '';
+      hidden.value = o; single.textContent = o; single.style.display = ''; ph.style.display = 'none';
+      container.classList.remove('has-error');
+      var e = container.querySelector('.helper-text--error'); if (e) e.remove();
+      input.removeAttribute('aria-invalid');
+      renderMenu();
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function openMenu() { if (!state.open) { state.open = true; state.focusIdx = 0; renderMenu(); } }
+
+    input.addEventListener('focus', function () { control.classList.add('select__control--is-focused'); openMenu(); });
+    input.addEventListener('click', function () { openMenu(); });
+    input.addEventListener('blur', function () { control.classList.remove('select__control--is-focused'); state.open = false; state.query = ''; input.value = ''; renderMenu(); });
+    control.addEventListener('mousedown', function (e) { if (e.target !== input) { e.preventDefault(); input.focus(); openMenu(); } });
+    input.addEventListener('input', function () {
+      state.query = input.value; state.open = true; state.focusIdx = 0;
+      single.style.display = 'none'; ph.style.display = 'none';
+      renderMenu();
+    });
+    input.addEventListener('keydown', function (e) {
+      var n = filtered().length;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!state.open) openMenu(); else { state.focusIdx = (state.focusIdx + 1) % Math.max(n, 1); renderMenu(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); state.focusIdx = (state.focusIdx - 1 + n) % Math.max(n, 1); renderMenu(); }
+      else if (e.key === 'Enter' && state.open) { e.preventDefault(); var l = filtered(); if (l[state.focusIdx]) choose(l[state.focusIdx]); }
+      else if (e.key === 'Escape') { state.open = false; renderMenu(); }
+    });
+    // when query cleared without choosing, restore display
+    input.addEventListener('blur', function () {
+      if (state.value) { single.style.display = ''; } else { ph.style.display = ''; }
+    });
+    combos[field] = { container: container, get value() { return state.value; }, input: input, hidden: hidden };
+  }
+  document.querySelectorAll('.select__container').forEach(buildCombo);
+
+  // file uploads
+  ['resume', 'cover_letter'].forEach(function (id) {
+    var inp = document.getElementById(id);
+    document.getElementById('attach-' + id).addEventListener('click', function () { inp.click(); });
+    inp.addEventListener('change', function () {
+      document.getElementById(id + '-name').textContent = inp.files.length ? inp.files[0].name : '';
+      var w = inp.closest('.file-upload'); w.classList.remove('has-error'); var e = w.querySelector('.helper-text--error'); if (e) e.remove();
+    });
+  });
+
+  function setError(wrapper, msg) {
+    wrapper.classList.add('has-error');
+    var d = document.createElement('div'); d.className = 'helper-text--error'; d.setAttribute('role', 'alert'); d.textContent = msg;
+    wrapper.appendChild(d);
+  }
+  var form = document.getElementById('application-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.querySelectorAll('.has-error').forEach(function (n) { n.classList.remove('has-error'); });
+    document.querySelectorAll('.helper-text--error').forEach(function (n) { n.remove(); });
+    var bad = 0;
+    form.querySelectorAll('input[aria-required="true"][type="text"], input[aria-required="true"][type="tel"], textarea[aria-required="true"]').forEach(function (el) {
+      if (el.classList.contains('select__input')) return;
+      if (!el.value.trim()) { setError(el.closest('.input-wrapper'), 'This field is required'); el.setAttribute('aria-invalid', 'true'); bad++; }
+    });
+    var em = document.getElementById('email');
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { setError(em.closest('.input-wrapper'), 'Please enter a valid email address'); bad++; }
+    var r = document.getElementById('resume');
+    if (!r.files.length) { setError(r.closest('.file-upload'), 'Resume/CV is required'); bad++; }
+    Object.keys(combos).forEach(function (k) {
+      var c = combos[k];
+      if (c.container.dataset.required && !c.value) { setError(c.container, 'This field is required'); c.input.setAttribute('aria-invalid', 'true'); bad++; }
+    });
+    if (bad) { document.getElementById('form-error').style.display = 'block'; window.scrollTo(0, 0); return; }
+    document.getElementById('form-error').style.display = 'none';
+    var fd = new FormData();
+    form.querySelectorAll('input[type=text], input[type=tel], textarea').forEach(function (el) { if (!el.classList.contains('select__input') && el.name) fd.append(el.name, el.value); });
+    Object.keys(combos).forEach(function (k) { fd.append(k, combos[k].value); });
+    ['resume', 'cover_letter'].forEach(function (id) { var f = document.getElementById(id).files[0]; if (f) fd.append(id, f, f.name); });
+    fetch('/submit/greenhouse-new', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function () {
+        document.getElementById('application-form-wrap').style.display = 'none';
+        document.getElementById('confirmation').style.display = 'block';
+      });
+  });
+})();
+</script>
+</body>
+</html>

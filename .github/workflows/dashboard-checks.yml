@@ -1,0 +1,29 @@
+name: Dashboard checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test server
+      - run: bun run build
+      - name: Test autofill on local mock forms
+        run: |
+          bun test/apply/mock-server.ts &
+          mock_pid=$!
+          trap 'kill "$mock_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 http://localhost:4400/signup >/dev/null
+          xvfb-run -a bun x electron --no-sandbox test/apply/autofill-e2e.mjs

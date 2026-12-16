@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Careers at Acme Robotics</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; margin: 0; background: #f5f7fa; color: #1d1d1f; }
+  header.wd-header { background: #0a3a6b; color: #fff; padding: 14px 28px; font-size: 18px; }
+  main { max-width: 760px; margin: 24px auto; background: #fff; padding: 28px 32px; border-radius: 4px; min-height: 420px; }
+  h2 { margin-top: 0; font-weight: 500; }
+  .wd-progress { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; margin-bottom: 18px; }
+  .wd-progress span { padding: 3px 8px; background: #e8ecf1; border-radius: 10px; }
+  .wd-progress span.active { background: #0875e1; color: #fff; }
+  .wd-field { margin-bottom: 18px; position: relative; }
+  .wd-field > label, .wd-field > .wd-label { display: block; font-size: 14px; margin-bottom: 4px; }
+  .req { color: #c00; margin-left: 3px; }
+  .wd-field input[type=text], .wd-field input[type=password], .wd-field input[type=email], .wd-field input[type=tel] { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #8f98a3; border-radius: 4px; font-size: 14px; }
+  .wd-dd { width: 100%; text-align: left; padding: 9px; border: 1px solid #8f98a3; border-radius: 4px; background: #fff; font-size: 14px; cursor: pointer; }
+  ul.wd-list { list-style: none; margin: 2px 0 0; padding: 0; border: 1px solid #8f98a3; border-radius: 4px; background: #fff; position: absolute; z-index: 20; width: 100%; max-height: 220px; overflow: auto; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+  ul.wd-list li { padding: 8px 10px; cursor: pointer; font-size: 14px; }
+  ul.wd-list li:hover { background: #e6f1fc; }
+  .wd-err { color: #c00; font-size: 12px; margin-top: 3px; }
+  .wd-field.has-err input, .wd-field.has-err .wd-dd { border-color: #c00; }
+  .wd-banner { border: 1px solid #c00; background: #fdecea; padding: 8px 14px; margin-bottom: 18px; color: #900; }
+  .wd-banner h3 { margin: 0 0 4px; font-size: 14px; }
+  .wd-banner ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .wd-btn { background: #0875e1; color: #fff; border: 0; padding: 10px 26px; border-radius: 20px; font-size: 14px; cursor: pointer; }
+  .wd-btn.secondary { background: #fff; color: #0875e1; border: 1px solid #0875e1; }
+  .wd-btn-wrap { position: relative; display: inline-block; }
+  .wd-btn-wrap [data-automation-id=click_filter] { position: absolute; inset: 0; cursor: pointer; border-radius: 20px; }
+  .wd-nav { margin-top: 28px; border-top: 1px solid #e0e4e9; padding-top: 16px; text-align: right; }
+  a.wd-link { color: #0875e1; cursor: pointer; text-decoration: underline; background: none; border: 0; font-size: 14px; padding: 0; }
+  .wd-multi .wd-input-row { display: flex; gap: 6px; }
+  .wd-chip { display: inline-block; background: #e6f1fc; border-radius: 12px; padding: 3px 10px; margin: 6px 6px 0 0; font-size: 13px; }
+  .wd-radio { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; padding: 8px; border: 1px solid #c3c9d1; border-radius: 4px; font-size: 14px; }
+  .wd-radio .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8f98a3; flex: none; }
+  .wd-radio[aria-checked=true] .dot { background: #0875e1; border-color: #0875e1; }
+  table.review td { padding: 4px 12px 4px 0; font-size: 14px; vertical-align: top; }
+  .note { font-size: 12px; color: #667; margin-top: 12px; }
+</style>
+</head>
+<body>
+<header class="wd-header">Acme Robotics Careers</header>
+<main id="app" data-automation-id="jobPostingPage"></main>
+
+<script>
+(function () {
+  var STEPS = ['job', 'signIn', 'createAccount', 'verifyEmail', 'myInformation', 'myExperience',
+               'applicationQuestions', 'voluntaryDisclosures', 'selfIdentify', 'review', 'confirmation'];
+  var TITLES = { myInformation: 'My Information', myExperience: 'My Experience', applicationQuestions: 'Application Questions',
+                 voluntaryDisclosures: 'Voluntary Disclosures', selfIdentify: 'Self Identify', review: 'Review' };
+  var PROGRESS = ['myInformation', 'myExperience', 'applicationQuestions', 'voluntaryDisclosures', 'selfIdentify', 'review'];
+
+  var OPTS = {
+    country: ['United States of America', 'Canada', 'India', 'United Kingdom'],
+    state: ['Alabama', 'California', 'Florida', 'Illinois', 'Kentucky', 'New York', 'Texas'],
+    phoneType: ['Mobile', 'Home', 'Work'],
+    phoneCode: ['United States of America (+1)', 'Canada (+1)', 'India (+91)', 'United Kingdom (+44)'],
+    degree: ["High School or Equivalent", "Associate's Degree", "Bachelor's Degree", "Master's Degree", "Doctorate (PhD)"],
+    workAuth: ['Yes', 'No'],
+    sponsorship: ['Yes', 'No'],
+    gender: ['Male', 'Female', 'Non-Binary', 'I do not wish to answer'],
+    ethnicity: ['Hispanic or Latino', 'White (Not Hispanic or Latino)', 'Black or African American (Not Hispanic or Latino)', 'Asian (Not Hispanic or Latino)', 'Two or More Races (Not Hispanic or Latino)', 'I do not wish to answer'],
+    veteran: ['I am not a protected veteran', 'I identify as one or more of the classifications of protected veteran', 'I do not wish to answer']
+  };
+  var SOURCES = [
+    { label: 'Job Board', children: ['LinkedIn', 'Indeed', 'Handshake', 'Glassdoor'] },
+    { label: 'Employee Referral' },
+    { label: 'Campus Event', children: ['Career Fair', 'Information Session'] },
+    { label: 'Company Website' },
+    { label: 'Other' }
+  ];
+  var DISABILITY = ['Yes, I have a disability, or have had one in the past', 'No, I do not have a disability and have not had one in the past', 'I do not want to answer'];
+  var WA_ID = '2f9a1c7e5b3d4e8fa0c1d2e3f4a5b6c7', SP_ID = '8d4b6a2c9e1f40739a5b7c8d9e0f1a2b';
+
+  var accounts = { 'test@example.com': 'Passw0rd!' }; // seeded existing account
+  var state = { step: 'job', max: 0, data: {}, form: {}, file: null, errors: [] };
+  try { var saved = JSON.parse(sessionStorage.getItem('wd-state') || 'null'); if (saved) { state.step = saved.step; state.max = saved.max; state.data = saved.data; Object.assign(accounts, saved.accounts || {}); } } catch (e) {}
+  function save() { try { sessionStorage.setItem('wd-state', JSON.stringify({ step: state.step, max: state.max, data: state.data, accounts: accounts })); } catch (e) {} }
+  var app = document.getElementById('app');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var D = function () { return state.data; };
+
+  // ---------- field builders ----------
+  function text(key, aid, label, req, o) {
+    o = o || {};
+    var id = o.id || aid;
+    return '<div class="wd-field" data-fieldkey="' + key + '" data-automation-id="formField-' + aid + '">' +
+      '<label for="' + id + '">' + esc(label) + (req ? '<span class="req">*</span>' : '') + '</label>' +
+      '<input id="' + id + '" type="' + (o.type || 'text') + '" data-automation-id="' + aid + '" data-key="' + key + '"' + (o.form ? ' data-form="1"' : '') +
+      ' value="' + esc(o.form ? state.form[key] : D()[key]) + '"' + (req ? ' aria-required="true"' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '></div>';
+  }
+  function dd(key, aid, label, req, o) {
+    o = o || {};
+    var id = o.id || aid, v = D()[key];
+    return '<div class="wd-field" data-fieldkey="' + key + '" data-automation-id="formField-' + (o.fieldId || aid) + '">' +
+      '<label id="' + id + '-label" for="' + id + '">' + esc(label) + (req ? '<span class="req">*</span>' : '') + '</label>' +
+      '<button type="button" class="wd-dd" id="' + id + '" data-automation-id="' + aid + '" data-dd="' + key + '" aria-haspopup="listbox" aria-expanded="false" ' +
+      'aria-label="' + esc(label) + ' ' + esc(v || 'Select One') + (req ? ' Required' : '') + '" value="' + esc(v || '') + '">' + esc(v || 'Select One') + '</button></div>';
+  }
+  function nav(label) {
+    return '<div class="wd-nav" data-automation-id="bottom-navigation"><button type="button" class="wd-btn" data-automation-id="bottom-navigation-next-button">' + (label || 'Save and Continue') + '</button></div>';
+  }
+  function progress(step) {
+    return '<div class="wd-progress" data-automation-id="progressBar">' + PROGRESS.map(function (s, i) {
+      return '<span' + (s === step ? ' class="active" data-automation-id="progressBarActiveStep"' : ' data-automation-id="progressBarInactiveStep"') + '>' + (i + 1) + '. ' + TITLES[s] + '</span>';
+    }).join('') + '</div>';
+  }
+  function banner() {
+    if (!state.errors.length) return '';
+    return '<div class="wd-banner" role="alert" data-automation-id="errorMessage"><h3>Errors Found</h3><ul>' +
+      state.errors.map(function (e) { return '<li>' + esc(e.msg) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function btnWrap(aid, label) {
+    return '<div class="wd-btn-wrap"><button type="button" class="wd-btn" data-automation-id="' + aid + '" aria-label="' + label + '">' + label + '</button>' +
+      '<div data-automation-id="click_filter" role="button" aria-label="' + label + '" tabindex="0"></div></div>';
+  }
+
+  // ---------- pages ----------
+  var PAGES = {
+    job: function () {
+      return '<h2 data-automation-id="jobPostingHeader">Software Engineering Intern, Summer 2027</h2><p>Atlanta, GA &middot; Full time &middot; Req 10442</p>' +
+        '<p>Build and test software for Acme Robotics autonomous systems.</p>' +
+        '<a class="wd-btn" style="display:inline-block;text-decoration:none" role="button" href="#/job" data-automation-id="adventureButton">Apply</a>' +
+        '<div id="apply-menu" style="display:none;margin-top:14px" data-automation-id="applyFlowContainer" role="dialog" aria-label="Start Your Application">' +
+        '<h3>Start Your Application</h3>' +
+        '<p><button type="button" class="wd-btn secondary" data-automation-id="autofillWithResume">Autofill with Resume</button></p>' +
+        '<p><button type="button" class="wd-btn secondary" data-automation-id="applyManually">Apply Manually</button></p>' +
+        '<p><button type="button" class="wd-btn secondary" data-automation-id="useMyLastApplication">Use My Last Application</button></p></div>';
+    },
+    signIn: function () {
+      return '<h2 data-automation-id="pageHeader">Sign In</h2>' + banner() +
+        text('email', 'email', 'Email Address', true, { form: true, id: 'input-4', type: 'text' }) +
+        text('password', 'password', 'Password', true, { form: true, id: 'input-5', type: 'password' }) +
+        btnWrap('signInSubmitButton', 'Sign In') +
+        '<p>Don\'t have an account? <button type="button" class="wd-link" data-automation-id="createAccountLink">Create Account</button></p>' +
+        '<p class="note">Fixture account: test@example.com / Passw0rd!</p>';
+    },
+    createAccount: function () {
+      return '<h2 data-automation-id="pageHeader">Create Account</h2>' + banner() +
+        text('email', 'email', 'Email Address', true, { form: true, id: 'input-7' }) +
+        text('password', 'password', 'Password', true, { form: true, id: 'input-8', type: 'password' }) +
+        text('verifyPassword', 'verifyPassword', 'Verify New Password', true, { form: true, id: 'input-9', type: 'password' }) +
+        '<div class="wd-field" data-fieldkey="createAccountCheckbox"><label><input type="checkbox" id="input-10" data-automation-id="createAccountCheckbox" data-form-check="createAccountCheckbox"' +
+        (state.form.createAccountCheckbox ? ' checked' : '') + '> I have read and consent to the Candidate Privacy Notice.<span class="req">*</span></label></div>' +
+        btnWrap('createAccountSubmitButton', 'Create Account') +
+        '<p>Already have an account? <button type="button" class="wd-link" data-automation-id="signInLink">Sign In</button></p>';
+    },
+    verifyEmail: function () {
+      return '<h2 data-automation-id="pageHeader">Verify Your Email</h2>' +
+        '<p data-automation-id="verifyEmailMessage">Please check your email. We sent a verification link to <b>' + esc(state.form.email || D().accountEmail) + '</b>. Click the link to continue your application.</p>' +
+        '<p><button type="button" class="wd-link" data-automation-id="resendVerificationEmail">Resend email</button></p>' +
+        '<p class="note">Test fixture: simulate the verification link by loading this page with ?verified=1 (e.g. /workday?verified=1#/verifyEmail).</p>';
+    },
+    myInformation: function () {
+      var prev = D().previousWorker;
+      return progress('myInformation') + '<h2 data-automation-id="pageHeader">My Information</h2>' + banner() +
+        '<div class="wd-field" data-fieldkey="source" data-automation-id="formField-source"><label id="source--source-label">How Did You Hear About Us?<span class="req">*</span></label>' +
+        '<div class="wd-multi" data-automation-id="multiSelectContainer"><div class="wd-input-row" data-automation-id="multiselectInputContainer">' +
+        '<input type="text" id="source--source" data-automation-id="searchBox" placeholder="Search" aria-labelledby="source--source-label" autocomplete="off">' +
+        '<button type="button" class="wd-dd" style="width:44px" data-automation-id="promptIcon" aria-label="Open source prompt">&#9662;</button></div>' +
+        '<div data-automation-id="selectedItemList">' + (D().source ? '<span class="wd-chip" data-automation-id="selectedItem">' + esc(D().source) + '</span>' : '') + '</div></div></div>' +
+        '<div class="wd-field" data-fieldkey="previousWorker"><div class="wd-label" id="previousWorker-label">Have you previously worked for Acme Robotics?<span class="req">*</span></div>' +
+        '<div role="radiogroup" aria-labelledby="previousWorker-label">' +
+        '<label><input type="radio" name="candidateIsPreviousWorker" id="candidateIsPreviousWorker-yes" data-automation-id="candidateIsPreviousWorker" data-radio="previousWorker" value="Yes"' + (prev === 'Yes' ? ' checked' : '') + '> Yes</label> ' +
+        '<label><input type="radio" name="candidateIsPreviousWorker" id="candidateIsPreviousWorker-no" data-automation-id="candidateIsPreviousWorker" data-radio="previousWorker" value="No"' + (prev === 'No' ? ' checked' : '') + '> No</label></div></div>' +
+        dd('country', 'countryDropdown', 'Country', true, { id: 'country--country', fieldId: 'country' }) +
+        text('firstName', 'legalNameSection_firstName', 'Given Name(s)', true, { id: 'name--legalName--firstName' }) +
+        text('lastName', 'legalNameSection_lastName', 'Family Name', true, { id: 'name--legalName--lastName' }) +
+        text('addressLine1', 'addressSection_addressLine1', 'Address Line 1', true, { id: 'address--addressLine1' }) +
+        text('city', 'addressSection_city', 'City', true, { id: 'address--city' }) +
+        dd('state', 'addressSection_countryRegion', 'State', true, { id: 'address--countryRegion', fieldId: 'addressSection_countryRegion' }) +
+        text('postalCode', 'addressSection_postalCode', 'Postal Code', true, { id: 'address--postalCode' }) +
+        dd('phoneType', 'phone-device-type', 'Phone Device Type', true, { id: 'phone-device-type' }) +
+        dd('phoneCode', 'country-phone-code', 'Country Phone Code', true, { id: 'country-phone-code' }) +
+        text('phone', 'phone-number', 'Phone Number', true, { id: 'phone-number', type: 'tel' }) +
+        nav();
+    },
+    myExperience: function () {
+      return progress('myExperience') + '<h2 data-automation-id="pageHeader">My Experience</h2>' + banner() +
+        '<div class="wd-field" data-fieldkey="resume" data-automation-id="resumeSection"><div class="wd-label" id="resume-label">Resume/CV<span class="req">*</span></div>' +
+        '<div data-automation-id="file-upload-drop-zone" style="border:2px dashed #8f98a3;padding:16px;text-align:center">' +
+        '<button type="button" class="wd-btn secondary" data-automation-id="select-files">Select files</button> or drop files here' +
+        '<input type="file" data-automation-id="file-upload-input-ref" id="resume-upload-input" style="display:none" accept=".pdf,.doc,.docx,.txt,.rtf"></div>' +
+        '<div data-automation-id="file-upload-item-list">' + (state.file ? '<div data-automation-id="file-upload-item">' + esc(state.file.name) + '</div>' : '') + '</div></div>' +
+        text('school', 'school', 'School or University', true, { id: 'education-1--schoolName' }) +
+        dd('degree', 'degree', 'Degree', true, { id: 'education-1--degree' }) +
+        text('fieldOfStudy', 'fieldOfStudy', 'Field of Study', false, { id: 'education-1--fieldOfStudy' }) +
+        text('linkedin', 'linkedInQuestion', 'LinkedIn Profile', false, { id: 'linkedin-profile' }) +
+        nav();
+    },
+    applicationQuestions: function () {
+      return progress('applicationQuestions') + '<h2 data-automation-id="pageHeader">Application Questions</h2>' + banner() +
+        dd('workAuth', 'formField-' + WA_ID + '-button', 'Are you legally authorized to work in the United States?', true, { id: 'primaryQuestionnaire--' + WA_ID, fieldId: WA_ID }) +
+        dd('sponsorship', 'formField-' + SP_ID + '-button', 'Will you now or in the future require sponsorship for employment visa status?', true, { id: 'primaryQuestionnaire--' + SP_ID, fieldId: SP_ID }) +
+        nav();
+    },
+    voluntaryDisclosures: function () {
+      return progress('voluntaryDisclosures') + '<h2 data-automation-id="pageHeader">Voluntary Disclosures</h2>' + banner() +
+        '<p>Acme Robotics is an Equal Opportunity Employer. Providing this information is voluntary.</p>' +
+        dd('gender', 'gender', 'Gender', true, { id: 'personalInfoUS--gender' }) +
+        dd('ethnicity', 'ethnicityDropdown', 'Race/Ethnicity', true, { id: 'personalInfoUS--ethnicity', fieldId: 'ethnicity' }) +
+        dd('veteran', 'veteranStatus', 'Veteran Status', true, { id: 'personalInfoUS--veteranStatus' }) +
+        '<div class="wd-field" data-fieldkey="terms"><label><input type="checkbox" id="termsAndConditions--acceptTermsAndAgreements" data-automation-id="termsAndConditions" data-check="terms"' +
+        (D().terms ? ' checked' : '') + '> I have read and agree to the terms and conditions.<span class="req">*</span></label></div>' +
+        nav();
+    },
+    selfIdentify: function () {
+      return progress('selfIdentify') + '<h2 data-automation-id="pageHeader">Self Identify</h2>' + banner() +
+        '<p>Voluntary Self-Identification of Disability (Form CC-305). Please check one of the boxes below.</p>' +
+        '<div class="wd-field" data-fieldkey="disability"><div class="wd-label" id="disability-label">Disability Status<span class="req">*</span></div>' +
+        '<div role="radiogroup" aria-labelledby="disability-label" data-automation-id="disabilityStatus">' +
+        DISABILITY.map(function (t, i) {
+          return '<div class="wd-radio" role="radio" tabindex="0" data-automation-id="disabilityStatus-' + i + '" data-disability="' + esc(t) + '" aria-checked="' + (D().disability === t) + '"><span class="dot"></span><span>' + esc(t) + '</span></div>';
+        }).join('') + '</div></div>' +
+        text('disabilityName', 'selfIdentifiedDisabilityData--name', 'Name', true, { id: 'selfIdentifiedDisabilityData--name' }) +
+        text('disabilityDate', 'selfIdentifiedDisabilityData--dateSignedOn', 'Date', true, { id: 'selfIdentifiedDisabilityData--dateSignedOn', ph: 'MM/DD/YYYY' }) +
+        nav();
+    },
+    review: function () {
+      var d = D();
+      var rows = [['Name', d.firstName + ' ' + d.lastName], ['Email', d.accountEmail], ['Address', [d.addressLine1, d.city, d.state, d.postalCode, d.country].join(', ')],
+        ['Phone', d.phoneCode + ' ' + d.phone], ['Source', d.source], ['Resume', state.file ? state.file.name : ''], ['School', d.school], ['Degree', d.degree],
+        ['Work authorization', d.workAuth], ['Sponsorship', d.sponsorship], ['Gender', d.gender], ['Ethnicity', d.ethnicity], ['Veteran', d.veteran], ['Disability', d.disability]];
+      return progress('review') + '<h2 data-automation-id="pageHeader">Review</h2>' + banner() +
+        '<table class="review" data-automation-id="reviewSummary">' + rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' +
+        nav('Submit');
+    },
+    confirmation: function () {
+      return '<h2 data-automation-id="applicationSubmittedHeader">Application Submitted</h2>' +
+        '<p data-automation-id="confirmationMessage">Application submitted. Thank you, your application was received by Acme Robotics.</p>';
+    }
+  };
+
+  // ---------- validation ----------
+  var REQ = {
+    signIn: [],
+    myInformation: [['source', 'How Did You Hear About Us?'], ['previousWorker', 'Have you previously worked for Acme Robotics?'], ['country', 'Country'], ['firstName', 'Given Name(s)'], ['lastName', 'Family Name'],
+      ['addressLine1', 'Address Line 1'], ['city', 'City'], ['state', 'State'], ['postalCode', 'Postal Code'], ['phoneType', 'Phone Device Type'], ['phoneCode', 'Country Phone Code'], ['phone', 'Phone Number']],
+    myExperience: [['resume', 'Resume/CV'], ['school', 'School or University'], ['degree', 'Degree']],
+    applicationQuestions: [['workAuth', 'Are you legally authorized to work in the United States?'], ['sponsorship', 'Will you now or in the future require sponsorship for employment visa status?']],
+    voluntaryDisclosures: [['gender', 'Gender'], ['ethnicity', 'Race/Ethnicity'], ['veteran', 'Veteran Status'], ['terms', 'Terms and Conditions']],
+    selfIdentify: [['disability', 'Disability Status'], ['disabilityName', 'Name'], ['disabilityDate', 'Date']],
+    review: []
+  };
+  function validate(step) {
+    var errs = [];
+    (REQ[step] || []).forEach(function (r) {
+      var v = r[0] === 'resume' ? state.file : D()[r[0]];
+      if (!v || (typeof v === 'string' && !v.trim())) errs.push({ key: r[0], msg: 'The field ' + r[1] + ' is required and must have a value.' });
+    });
+    if (step === 'myInformation' && D().postalCode && !/^[A-Za-z0-9 -]{3,10}$/.test(D().postalCode)) errs.push({ key: 'postalCode', msg: 'Postal Code is not valid.' });
+    return errs;
+  }
+  function showErrors(errs) {
+    state.errors = errs;
+    var b = app.querySelector('[data-automation-id=errorMessage]'); if (b) b.remove();
+    app.querySelectorAll('.wd-err').forEach(function (n) { n.remove(); });
+    app.querySelectorAll('.has-err').forEach(function (n) { n.classList.remove('has-err'); });
+    if (!errs.length) return;
+    var h = app.querySelector('h2');
+    h.insertAdjacentHTML('afterend', banner());
+    errs.forEach(function (e) {
+      var f = app.querySelector('[data-fieldkey="' + e.key + '"]'); if (!f) return;
+      f.classList.add('has-err');
+      var d = document.createElement('div'); d.className = 'wd-err'; d.setAttribute('data-automation-id', 'errorText'); d.textContent = e.msg; f.appendChild(d);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- navigation ----------
+  function go(step) {
+    state.step = step; state.errors = [];
+    var i = STEPS.indexOf(step); if (i > state.max) state.max = i;
+    save();
+    if (location.hash !== '#/' + step) location.hash = '#/' + step;
+    render();
+  }
+  window.addEventListener('hashchange', function () {
+    var s = location.hash.replace('#/', '');
+    if (s === state.step) return;
+    var i = STEPS.indexOf(s);
+    if (i < 0 || i > state.max || s === 'confirmation' || state.step === 'confirmation') { location.hash = '#/' + state.step; return; }
+    state.step = s; state.errors = []; save(); render();
+  });
+
+  function nextStep() {
+    var s = state.step;
+    var errs = validate(s);
+    if (errs.length) { showErrors(errs); return; }
+    if (s === 'review') return submitAll();
+    go(STEPS[STEPS.indexOf(s) + 1]);
+  }
+  function submitAll() {
+    var d = D(), fd = new FormData();
+    Object.keys(d).forEach(function (k) { if (k !== 'emailVerified') fd.append(k, typeof d[k] === 'boolean' ? String(d[k]) : d[k]); });
+    if (state.file) fd.append('resume', state.file, state.file.name);
+    fetch('/submit/workday', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function () { go('confirmation'); sessionStorage.removeItem('wd-state'); });
+  }
+
+  // ---------- rendering + bindings ----------
+  function render() {
+    app.innerHTML = PAGES[state.step]();
+    bind();
+    if (state.step === 'verifyEmail' && new URLSearchParams(location.search).get('verified') === '1') {
+      D().emailVerified = true; go('myInformation');
+    }
+  }
+  function closeLists() { document.querySelectorAll('ul.wd-list').forEach(function (u) { u.remove(); }); document.querySelectorAll('[data-dd]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', function (e) { if (!e.target.closest('ul.wd-list') && !e.target.closest('[data-dd]') && !e.target.closest('[data-automation-id=multiSelectContainer]')) closeLists(); });
+
+  function openList(host, items, onPick) {
+    closeLists();
+    var ul = document.createElement('ul'); ul.className = 'wd-list'; ul.setAttribute('role', 'listbox'); ul.setAttribute('data-automation-id', 'activeListContainer');
+    items.forEach(function (it) {
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); li.setAttribute('data-automation-id', 'promptOption'); li.setAttribute('data-automation-label', it.label);
+      li.innerHTML = '<div data-automation-id="promptOption-text">' + esc(it.label) + '</div>' + (it.branch ? '<span style="float:right">&rsaquo;</span>' : '');
+      li.addEventListener('click', function (ev) { ev.stopPropagation(); onPick(it); });
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+    return ul;
+  }
+
+  function bind() {
+    var q = function (sel) { return app.querySelectorAll(sel); };
+    // plain inputs
+    q('input[data-key]').forEach(function (el) {
+      el.addEventListener('input', function () { (el.hasAttribute('data-form') ? state.form : D())[el.dataset.key] = el.value; if (!el.hasAttribute('data-form')) save(); });
+    });
+    q('input[data-form-check]').forEach(function (el) { el.addEventListener('change', function () { state.form[el.dataset.formCheck] = el.checked; }); });
+    q('input[data-check]').forEach(function (el) { el.addEventListener('change', function () { D()[el.dataset.check] = el.checked; save(); }); });
+    q('input[data-radio]').forEach(function (el) { el.addEventListener('change', function () { D()[el.dataset.radio] = el.value; save(); }); });
+    // dropdown buttons
+    q('button[data-dd]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.dd;
+        if (btn.getAttribute('aria-expanded') === 'true') { closeLists(); return; }
+        var ul = openList(btn.parentNode, OPTS[key].map(function (o) { return { label: o }; }), function (it) {
+          D()[key] = it.label; save();
+          btn.textContent = it.label; btn.setAttribute('value', it.label);
+          btn.setAttribute('aria-label', btn.parentNode.querySelector('label').textContent.replace('*', '') + ' ' + it.label);
+          closeLists();
+          var f = btn.closest('.wd-field'); f.classList.remove('has-err'); var er = f.querySelector('.wd-err'); if (er) er.remove();
+        });
+        btn.setAttribute('aria-expanded', 'true');
+      });
+    });
+    // source prompt widget (two-level)
+    var sb = app.querySelector('[data-automation-id=searchBox]');
+    if (sb) {
+      var host = sb.closest('.wd-field');
+      var pick = function (label) {
+        D().source = label; save(); closeLists();
+        host.querySelector('[data-automation-id=selectedItemList]').innerHTML = '<span class="wd-chip" data-automation-id="selectedItem">' + esc(label) + '</span>';
+        sb.value = '';
+        host.classList.remove('has-err'); var er = host.querySelector('.wd-err'); if (er) er.remove();
+      };
+      var showTop = function () {
+        openList(host, SOURCES.map(function (s) { return { label: s.label, branch: !!s.children, children: s.children }; }), function (it) {
+          if (it.children) { openList(host, it.children.map(function (c) { return { label: c }; }), function (c) { pick(c.label); }); }
+          else pick(it.label);
+        });
+      };
+      var showSearch = function () {
+        var term = sb.value.trim().toLowerCase(), leaves = [];
+        SOURCES.forEach(function (s) { if (s.children) s.children.forEach(function (c) { leaves.push(c); }); else leaves.push(s.label); });
+        var m = leaves.filter(function (l) { return l.toLowerCase().indexOf(term) !== -1; });
+        openList(host, m.map(function (l) { return { label: l }; }), function (it) { pick(it.label); });
+      };
+      app.querySelector('[data-automation-id=promptIcon]').addEventListener('click', showTop);
+      sb.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); showSearch(); } });
+      sb.addEventListener('input', function () { if (sb.value) showSearch(); });
+    }
+    // resume upload
+    var sf = app.querySelector('[data-automation-id=select-files]');
+    if (sf) {
+      var fin = app.querySelector('[data-automation-id=file-upload-input-ref]');
+      sf.addEventListener('click', function () { fin.click(); });
+      fin.addEventListener('change', function () {
+        state.file = fin.files[0] || null;
+        app.querySelector('[data-automation-id=file-upload-item-list]').innerHTML = state.file ? '<div data-automation-id="file-upload-item">' + esc(state.file.name) + '</div>' : '';
+        var f = fin.closest('.wd-field'); f.classList.remove('has-err'); var er = f.querySelector('.wd-err'); if (er) er.remove();
+      });
+    }
+    // disability radio-like
+    q('[data-disability]').forEach(function (el) {
+      var set = function () {
+        D().disability = el.dataset.disability; save();
+        q('[data-disability]').forEach(function (o) { o.setAttribute('aria-checked', o === el ? 'true' : 'false'); });
+        var f = el.closest('.wd-field'); f.classList.remove('has-err'); var er = f.querySelector('.wd-err'); if (er) er.remove();
+      };
+      el.addEventListener('click', set);
+      el.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); set(); } });
+    });
+    // nav + page-specific buttons
+    var nb = app.querySelector('[data-automation-id=bottom-navigation-next-button]');
+    if (nb) nb.addEventListener('click', nextStep);
+
+    var adv = app.querySelector('[data-automation-id=adventureButton]');
+    if (adv) adv.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('apply-menu').style.display = 'block'; });
+    var am = app.querySelector('[data-automation-id=applyManually]');
+    if (am) am.addEventListener('click', function () { go('signIn'); });
+    ['autofillWithResume', 'useMyLastApplication'].forEach(function (id) {
+      var b = app.querySelector('[data-automation-id=' + id + ']'); if (b) b.addEventListener('click', function () { go('signIn'); });
+    });
+    var cl = app.querySelector('[data-automation-id=createAccountLink]'); if (cl) cl.addEventListener('click', function () { go('createAccount'); });
+    var sl = app.querySelector('[data-automation-id=signInLink]'); if (sl) sl.addEventListener('click', function () { go('signIn'); });
+
+    var si = app.querySelector('button[data-automation-id=signInSubmitButton]');
+    if (si) {
+      var doSignIn = function () {
+        var em = (state.form.email || '').trim().toLowerCase(), pw = state.form.password || '';
+        var errs = [];
+        if (!em) errs.push({ key: 'email', msg: 'The field Email Address is required and must have a value.' });
+        if (!pw) errs.push({ key: 'password', msg: 'The field Password is required and must have a value.' });
+        if (!errs.length && accounts[em] !== pw) errs.push({ key: 'password', msg: 'The email or password you entered is incorrect.' });
+        if (errs.length) return showErrors(errs);
+        D().accountEmail = em; go('myInformation');
+      };
+      si.addEventListener('click', doSignIn);
+      app.querySelector('[data-automation-id=click_filter]').addEventListener('click', function () { si.click(); });
+      app.querySelector('[data-automation-id=click_filter]').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') si.click(); });
+    }
+    var ca = app.querySelector('button[data-automation-id=createAccountSubmitButton]');
+    if (ca) {
+      var doCreate = function () {
+        var f = state.form, em = (f.email || '').trim().toLowerCase(), errs = [];
+        if (!em) errs.push({ key: 'email', msg: 'The field Email Address is required and must have a value.' });
+        if (!f.password) errs.push({ key: 'password', msg: 'The field Password is required and must have a value.' });
+        else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(f.password)) errs.push({ key: 'password', msg: 'Password must be at least 8 characters with uppercase, lowercase, number and special character.' });
+        if (!f.verifyPassword) errs.push({ key: 'verifyPassword', msg: 'The field Verify New Password is required and must have a value.' });
+        else if (f.verifyPassword !== f.password) errs.push({ key: 'verifyPassword', msg: 'The passwords entered do not match.' });
+        if (!f.createAccountCheckbox) errs.push({ key: 'createAccountCheckbox', msg: 'You must accept the Candidate Privacy Notice.' });
+        if (em && accounts[em]) errs.push({ key: 'email', msg: 'An account already exists for this email address. Please sign in.' });
+        if (errs.length) return showErrors(errs);
+        accounts[em] = f.password; D().accountEmail = em; D().accountCreated = true; save();
+        go('verifyEmail');
+      };
+      ca.addEventListener('click', doCreate);
+      app.querySelector('[data-automation-id=click_filter]').addEventListener('click', function () { ca.click(); });
+    }
+  }
+
+  // init
+  var hashStep = location.hash.replace('#/', '');
+  if (STEPS.indexOf(state.step) < 0) state.step = 'job';
+  if (hashStep && STEPS.indexOf(hashStep) >= 0 && STEPS.indexOf(hashStep) <= state.max && hashStep !== 'confirmation') state.step = hashStep;
+  if (state.step === 'confirmation') state.step = 'job';
+  if (location.hash !== '#/' + state.step) history.replaceState(null, '', location.pathname + location.search + '#/' + state.step);
+  render();
+})();
+</script>
+</body>
+</html>

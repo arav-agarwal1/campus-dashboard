@@ -1,0 +1,11 @@
+.job-detail { position: fixed; z-index: 100; right: 0; top: 0; bottom: 0; width: min(42rem, 100vw); overflow-y: auto; padding: 1.5rem; background: var(--panel); color: var(--ink); box-shadow: -8px 0 28px #0003; border-left: 1px solid var(--line); }
+.job-detail-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.job-detail-head h2, .job-detail-head p { margin: 0 0 .5rem; }
+.job-detail dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
+.job-detail dt { font-weight: 600; }
+.job-detail dd { margin: 0; overflow-wrap: anywhere; }
+.job-detail-description { white-space: pre-wrap; user-select: text; line-height: 1.55; overflow-wrap: anywhere; }
+.job-detail .row { flex-wrap: wrap; }
+
+.job-source-form { display: grid; gap: .6rem; margin-block: .75rem; }
+.job-source-form label { display: grid; gap: .25rem; }

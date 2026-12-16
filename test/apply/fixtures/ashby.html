@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Software Engineering Intern @ Acme Robotics</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", sans-serif; color: #1a1a1a; margin: 0; background: #fff; }
+  ._container_1a2b { max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+  h1._heading { font-size: 26px; margin: 0 0 6px; }
+  ._subtle { color: #666; margin-bottom: 24px; }
+  ._fieldEntry { margin-bottom: 22px; border: 0; padding: 0; }
+  ._label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  ._label ._req { color: #d92d20; margin-left: 2px; }
+  ._input { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #c7c7cc; border-radius: 6px; font-size: 14px; }
+  ._hasError ._input { border-color: #d92d20; }
+  ._error { color: #d92d20; font-size: 12px; margin-top: 4px; }
+  ._yesno { display: flex; gap: 8px; }
+  ._yesno button { padding: 8px 22px; border: 1px solid #c7c7cc; border-radius: 6px; background: #fff; cursor: pointer; font-size: 14px; }
+  ._yesno button[aria-pressed="true"] { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  ._checkboxList label { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-weight: normal; }
+  ._fileRow button { padding: 8px 14px; border: 1px solid #c7c7cc; background: #fff; border-radius: 6px; cursor: pointer; }
+  ._fileName { margin-left: 8px; font-size: 13px; }
+  ._submit { background: #4f46e5; color: #fff; border: 0; padding: 12px 24px; font-size: 15px; border-radius: 6px; cursor: pointer; }
+  ._banner { display: none; background: #fef3f2; border: 1px solid #d92d20; color: #b42318; padding: 10px; border-radius: 6px; margin-bottom: 16px; }
+  #success { display: none; text-align: center; padding: 60px 0; }
+</style>
+</head>
+<body>
+<div class="_container_1a2b">
+  <h1 class="_heading">Software Engineering Intern</h1>
+  <div class="_subtle">Acme Robotics &middot; Atlanta, GA &middot; Internship</div>
+
+  <div id="success" role="status"><h2>Your application was received</h2><p>Thanks for applying to Acme Robotics.</p></div>
+
+  <form id="application-form" class="_form" novalidate>
+    <div class="_banner" id="banner" role="alert">Your form needs corrections. Please review the fields below.</div>
+
+    <div class="_fieldEntry" data-field="_systemfield_name" data-required="true">
+      <label class="_label" for="_systemfield_name">Name<span class="_req">*</span></label>
+      <input class="_input" id="_systemfield_name" name="_systemfield_name" type="text" placeholder="Type here..." autocomplete="name">
+    </div>
+    <div class="_fieldEntry" data-field="_systemfield_email" data-required="true">
+      <label class="_label" for="_systemfield_email">Email<span class="_req">*</span></label>
+      <input class="_input" id="_systemfield_email" name="_systemfield_email" type="email" placeholder="Type here..." autocomplete="email">
+    </div>
+    <div class="_fieldEntry" data-field="_systemfield_resume" data-required="true">
+      <label class="_label" for="_systemfield_resume">Resume<span class="_req">*</span></label>
+      <div class="_fileRow">
+        <button type="button" id="resume-btn">Upload File</button><span class="_fileName" id="resume-name">or drag and drop here</span>
+        <input id="_systemfield_resume" name="_systemfield_resume" type="file" style="display:none" accept=".pdf,.doc,.docx,.txt,.rtf">
+      </div>
+    </div>
+    <div class="_fieldEntry" data-field="phone">
+      <label class="_label" for="b7e0a1c2-1111-4a2b-9c3d-phone0000001">Phone</label>
+      <input class="_input" id="b7e0a1c2-1111-4a2b-9c3d-phone0000001" name="b7e0a1c2-1111-4a2b-9c3d-phone0000001" type="tel" placeholder="Type here...">
+    </div>
+    <div class="_fieldEntry" data-field="linkedin">
+      <label class="_label" for="b7e0a1c2-2222-4a2b-9c3d-linkedin00001">LinkedIn</label>
+      <input class="_input" id="b7e0a1c2-2222-4a2b-9c3d-linkedin00001" name="b7e0a1c2-2222-4a2b-9c3d-linkedin00001" type="text" placeholder="https://linkedin.com/in/...">
+    </div>
+
+    <div class="_fieldEntry" data-field="auth" data-required="true" data-yesno="true">
+      <label class="_label" id="auth-label">Are you legally authorized to work in the United States?<span class="_req">*</span></label>
+      <div class="_yesno" role="group" aria-labelledby="auth-label" data-name="b7e0a1c2-3333-4a2b-9c3d-auth000000001">
+        <button type="button" aria-pressed="false">Yes</button>
+        <button type="button" aria-pressed="false">No</button>
+      </div>
+    </div>
+    <div class="_fieldEntry" data-field="sponsor" data-required="true" data-yesno="true">
+      <label class="_label" id="sponsor-label">Will you now or in the future require visa sponsorship?<span class="_req">*</span></label>
+      <div class="_yesno" role="group" aria-labelledby="sponsor-label" data-name="b7e0a1c2-4444-4a2b-9c3d-sponsor000001">
+        <button type="button" aria-pressed="false">Yes</button>
+        <button type="button" aria-pressed="false">No</button>
+      </div>
+    </div>
+
+    <div class="_fieldEntry" data-field="grad" data-required="true">
+      <label class="_label" for="b7e0a1c2-5555-4a2b-9c3d-grad000000001">What is your expected graduation date?<span class="_req">*</span></label>
+      <input class="_input" id="b7e0a1c2-5555-4a2b-9c3d-grad000000001" name="b7e0a1c2-5555-4a2b-9c3d-grad000000001" type="text" placeholder="Type here...">
+    </div>
+
+    <fieldset class="_fieldEntry" data-field="locations" data-required="true" data-checkgroup="true">
+      <legend class="_label">Which locations are you open to?<span class="_req">*</span></legend>
+      <div class="_checkboxList">
+        <label><input type="checkbox" name="b7e0a1c2-6666-4a2b-9c3d-loc000000001" value="Atlanta, GA"> Atlanta, GA</label>
+        <label><input type="checkbox" name="b7e0a1c2-6666-4a2b-9c3d-loc000000001" value="San Francisco, CA"> San Francisco, CA</label>
+        <label><input type="checkbox" name="b7e0a1c2-6666-4a2b-9c3d-loc000000001" value="New York, NY"> New York, NY</label>
+        <label><input type="checkbox" name="b7e0a1c2-6666-4a2b-9c3d-loc000000001" value="Remote"> Remote</label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="_submit ashby-application-form-submit-button">Submit Application</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('application-form');
+  var yesNoState = {};
+  document.querySelectorAll('._yesno').forEach(function (g) {
+    var btns = g.querySelectorAll('button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        yesNoState[g.dataset.name] = b.textContent.trim();
+        clearErr(g.closest('._fieldEntry'));
+      });
+    });
+  });
+  var file = document.getElementById('_systemfield_resume');
+  document.getElementById('resume-btn').addEventListener('click', function () { file.click(); });
+  file.addEventListener('change', function () {
+    document.getElementById('resume-name').textContent = file.files.length ? file.files[0].name : 'or drag and drop here';
+    clearErr(file.closest('._fieldEntry'));
+  });
+  function clearErr(f) { f.classList.remove('_hasError'); var e = f.querySelector('._error'); if (e) e.remove(); }
+  function err(f, m) { f.classList.add('_hasError'); var d = document.createElement('div'); d.className = '_error'; d.textContent = m; f.appendChild(d); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = 0;
+    form.querySelectorAll('._fieldEntry').forEach(function (f) {
+      clearErr(f);
+      if (f.dataset.required !== 'true') return;
+      var missing = false;
+      if (f.dataset.yesno) missing = !f.querySelector('button[aria-pressed="true"]');
+      else if (f.dataset.checkgroup) missing = !f.querySelector('input[type=checkbox]:checked');
+      else if (f.querySelector('input[type=file]')) missing = !f.querySelector('input[type=file]').files.length;
+      else missing = !f.querySelector('input').value.trim();
+      if (missing) { err(f, 'Missing entry for required field: ' + (f.querySelector('label, legend').textContent.replace('*', ''))); bad++; }
+    });
+    var em = document.getElementById('_systemfield_email');
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { err(em.closest('._fieldEntry'), 'Please enter a valid email'); bad++; }
+    if (bad) { document.getElementById('banner').style.display = 'block'; window.scrollTo(0, 0); return; }
+    document.getElementById('banner').style.display = 'none';
+    var fd = new FormData();
+    form.querySelectorAll('input[type=text], input[type=email], input[type=tel]').forEach(function (i) { fd.append(i.name, i.value); });
+    form.querySelectorAll('input[type=checkbox]:checked').forEach(function (c) { fd.append(c.name, c.value); });
+    Object.keys(yesNoState).forEach(function (k) { fd.append(k, yesNoState[k]); });
+    if (file.files[0]) fd.append('_systemfield_resume', file.files[0], file.files[0].name);
+    fetch('/submit/ashby', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function () { form.style.display = 'none'; document.getElementById('success').style.display = 'block'; });
+  });
+})();
+</script>
+</body>
+</html>

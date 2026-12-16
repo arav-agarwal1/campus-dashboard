@@ -1,0 +1,28 @@
+{
+  "firstName": "Alex",
+  "lastName": "Student",
+  "preferredName": "",
+  "pronouns": "",
+  "email": "alex.student@example.edu",
+  "phone": "555-010-0100",
+  "address": { "line1": "", "city": "Springfield", "state": "Illinois", "zip": "", "country": "United States" },
+  "links": { "linkedin": "https://www.linkedin.com/in/example", "github": "", "website": "" },
+  "education": {
+    "school": "Example State University",
+    "degree": "Bachelor of Science",
+    "major": "Computer Science",
+    "minor": "Statistics",
+    "gpa": "",
+    "startMonthYear": "August 2025",
+    "gradMonth": "December",
+    "gradYear": "2029"
+  },
+  "currentEmployer": "",
+  "currentTitle": "",
+  "workAuthorizedUS": true,
+  "needsSponsorship": false,
+  "over18": true,
+  "willingToRelocate": true,
+  "howDidYouHear": "Company Website",
+  "eeo": { "gender": "decline", "race": "decline", "hispanic": "decline", "veteran": "decline", "disability": "decline" }
+}

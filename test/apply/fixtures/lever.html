@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Robotics - Software Engineering Intern (Summer 2027)</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #333; margin: 0; background: #f7f7f7; }
+  .main-header { background: #fff; border-bottom: 1px solid #ddd; padding: 14px 24px; font-weight: bold; }
+  .content-wrapper { max-width: 760px; margin: 0 auto; padding: 24px; background: #fff; }
+  .posting-headline h2 { margin: 0 0 4px; }
+  .posting-categories { color: #777; margin-bottom: 20px; }
+  .application-page .section-header { font-size: 18px; margin: 24px 0 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  ul.application-fields { list-style: none; padding: 0; margin: 0; }
+  li.application-question { margin-bottom: 16px; }
+  .application-label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+  .required { color: #c0392b; margin-left: 3px; }
+  .application-field input[type=text], .application-field input[type=email], .application-field input[type=tel], .application-field select, .application-field textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 3px; font-size: 14px; }
+  .has-error input, .has-error select, .has-error textarea { border-color: #c0392b; }
+  .error-message { color: #c0392b; font-size: 12px; margin-top: 4px; }
+  #form-error { display: none; background: #fdecea; color: #c0392b; border: 1px solid #c0392b; padding: 10px; margin-bottom: 14px; }
+  .application-field label.radio { display: inline-block; margin-right: 16px; font-weight: normal; }
+  #btn-submit { background: #2b6cb0; color: #fff; border: 0; padding: 12px 24px; font-size: 16px; border-radius: 3px; cursor: pointer; margin-top: 16px; }
+  .resume-upload-label { font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+<div class="main-header">Acme Robotics</div>
+<div class="content-wrapper">
+  <div class="posting-headline">
+    <h2>Software Engineering Intern (Summer 2027)</h2>
+    <div class="posting-categories">Atlanta, GA / Engineering / Internship</div>
+  </div>
+
+  <div class="application-page">
+    <div id="form-error" role="alert">Please fix the errors below before submitting.</div>
+    <form id="application-form" method="POST" action="/submit/lever" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="origin" value="">
+      <input type="hidden" name="source" value="">
+
+      <div class="section page-centered application-form">
+        <h4 class="section-header">Submit your application</h4>
+        <ul class="application-fields">
+          <li class="application-question resume">
+            <label class="application-label" for="resume-upload-input">
+              <span class="text">Resume/CV</span><span class="required">✱</span>
+            </label>
+            <div class="application-field">
+              <input type="file" name="resume" id="resume-upload-input" class="application-file-input" data-qa="resume-upload-input" accept=".pdf,.doc,.docx,.txt,.rtf">
+              <div class="resume-upload-label">ATTACH RESUME/CV</div>
+            </div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="name-input"><div class="text">Full name</div><span class="required">✱</span></label>
+            <div class="application-field"><input type="text" name="name" id="name-input" data-qa="name-input" required-field="true"></div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="email-input"><div class="text">Email</div><span class="required">✱</span></label>
+            <div class="application-field"><input type="email" name="email" id="email-input" data-qa="email-input" required-field="true"></div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="phone-input"><div class="text">Phone</div><span class="required">✱</span></label>
+            <div class="application-field"><input type="text" name="phone" id="phone-input" data-qa="phone-input" required-field="true"></div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="org-input"><div class="text">Current company</div></label>
+            <div class="application-field"><input type="text" name="org" id="org-input" data-qa="org-input"></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form">
+        <h4 class="section-header">Links</h4>
+        <ul class="application-fields">
+          <li class="application-question">
+            <label class="application-label" for="urls-linkedin"><div class="text">LinkedIn URL</div></label>
+            <div class="application-field"><input type="text" name="urls[LinkedIn]" id="urls-linkedin"></div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="urls-github"><div class="text">GitHub URL</div></label>
+            <div class="application-field"><input type="text" name="urls[GitHub]" id="urls-github"></div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="urls-portfolio"><div class="text">Portfolio URL</div></label>
+            <div class="application-field"><input type="text" name="urls[Portfolio]" id="urls-portfolio"></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form">
+        <h4 class="section-header">Additional information</h4>
+        <ul class="application-fields">
+          <li class="application-question">
+            <label class="application-label" for="comments"><div class="text">Additional information</div></label>
+            <div class="application-field"><textarea name="comments" id="comments" data-qa="additional-information" rows="5" placeholder="Add a cover letter or anything else you want to share."></textarea></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form" id="custom-questions">
+        <h4 class="section-header">Questions</h4>
+        <ul class="application-fields">
+          <li class="application-question custom-question" data-required="radio">
+            <input type="hidden" name="cards[8c1f2a10-0a11-4d6e-9f0a-111111111111][baseTemplate]" value='{"fields":[{"text":"Are you legally authorized to work in the United States?","type":"multiple-choice","required":true}]}'>
+            <label class="application-label"><div class="text">Are you legally authorized to work in the United States?</div><span class="required">✱</span></label>
+            <div class="application-field" role="radiogroup">
+              <label class="radio"><input type="radio" name="cards[8c1f2a10-0a11-4d6e-9f0a-111111111111][field0]" value="Yes"> Yes</label>
+              <label class="radio"><input type="radio" name="cards[8c1f2a10-0a11-4d6e-9f0a-111111111111][field0]" value="No"> No</label>
+            </div>
+          </li>
+          <li class="application-question custom-question" data-required="radio">
+            <input type="hidden" name="cards[8c1f2a10-0a11-4d6e-9f0a-222222222222][baseTemplate]" value='{"fields":[{"text":"Will you now or in the future require visa sponsorship?","type":"multiple-choice","required":true}]}'>
+            <label class="application-label"><div class="text">Will you now or in the future require visa sponsorship?</div><span class="required">✱</span></label>
+            <div class="application-field" role="radiogroup">
+              <label class="radio"><input type="radio" name="cards[8c1f2a10-0a11-4d6e-9f0a-222222222222][field0]" value="Yes"> Yes</label>
+              <label class="radio"><input type="radio" name="cards[8c1f2a10-0a11-4d6e-9f0a-222222222222][field0]" value="No"> No</label>
+            </div>
+          </li>
+          <li class="application-question custom-question">
+            <input type="hidden" name="cards[8c1f2a10-0a11-4d6e-9f0a-333333333333][baseTemplate]" value='{"fields":[{"text":"Expected graduation date","type":"dropdown","required":true}]}'>
+            <label class="application-label" for="grad-date"><div class="text">Expected graduation date</div><span class="required">✱</span></label>
+            <div class="application-field">
+              <select name="cards[8c1f2a10-0a11-4d6e-9f0a-333333333333][field0]" id="grad-date" data-required="select">
+                <option value="">Select...</option>
+                <option value="Before 2027">Before 2027</option>
+                <option value="December 2027">December 2027</option>
+                <option value="May 2028">May 2028</option>
+                <option value="December 2028">December 2028</option>
+                <option value="December 2029">December 2029</option>
+                <option value="After 2029">After 2029</option>
+              </select>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section page-centered application-form" id="eeo-section">
+        <h4 class="section-header">U.S. Equal Employment Opportunity Information (Completion is voluntary)</h4>
+        <ul class="application-fields">
+          <li class="application-question">
+            <label class="application-label" for="eeo-gender"><div class="text">Gender</div></label>
+            <div class="application-field">
+              <select name="eeo[gender]" id="eeo-gender">
+                <option value="">Select...</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Decline to self-identify</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="eeo-race"><div class="text">Race</div></label>
+            <div class="application-field">
+              <select name="eeo[race]" id="eeo-race">
+                <option value="">Select...</option>
+                <option>Hispanic or Latino</option>
+                <option>White (Not Hispanic or Latino)</option>
+                <option>Black or African American (Not Hispanic or Latino)</option>
+                <option>Asian (Not Hispanic or Latino)</option>
+                <option>Two or More Races (Not Hispanic or Latino)</option>
+                <option>Decline to self-identify</option>
+              </select>
+            </div>
+          </li>
+          <li class="application-question">
+            <label class="application-label" for="eeo-veteran"><div class="text">Veteran status</div></label>
+            <div class="application-field">
+              <select name="eeo[veteran]" id="eeo-veteran">
+                <option value="">Select...</option>
+                <option>I am not a protected veteran</option>
+                <option>I identify as one or more of the classifications of protected veteran</option>
+                <option>Decline to self-identify</option>
+              </select>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div id="h-captcha" style="display:none"></div>
+      <button id="btn-submit" class="postings-btn template-btn-submit" type="submit" data-qa="btn-submit">Submit application</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('application-form');
+  function err(li, msg) {
+    li.classList.add('has-error');
+    var d = document.createElement('div'); d.className = 'error-message'; d.textContent = msg; li.appendChild(d);
+  }
+  form.addEventListener('submit', function (e) {
+    document.querySelectorAll('.has-error').forEach(function (n) { n.classList.remove('has-error'); });
+    document.querySelectorAll('.error-message').forEach(function (n) { n.remove(); });
+    var bad = 0;
+    form.querySelectorAll('[required-field="true"]').forEach(function (el) {
+      if (!el.value.trim()) { err(el.closest('li'), 'This field is required.'); bad++; }
+    });
+    var r = document.getElementById('resume-upload-input');
+    if (!r.files.length) { err(r.closest('li'), 'Resume/CV is required.'); bad++; }
+    var em = document.getElementById('email-input');
+    if (em.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { err(em.closest('li'), 'Invalid email address.'); bad++; }
+    form.querySelectorAll('li[data-required="radio"]').forEach(function (li) {
+      if (!li.querySelector('input[type=radio]:checked')) { err(li, 'This field is required.'); bad++; }
+    });
+    var g = document.getElementById('grad-date');
+    if (!g.value) { err(g.closest('li'), 'This field is required.'); bad++; }
+    if (bad) {
+      e.preventDefault();
+      document.getElementById('form-error').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+  });
+})();
+</script>
+</body>
+</html>

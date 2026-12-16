@@ -1,0 +1,36 @@
+{
+  "name": "college-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch server/index.ts & vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "bun run build && bun server/index.ts",
+    "serve": "bun server/index.ts",
+    "doctor": "bun scripts/doctor.ts",
+    "service:install": "bash scripts/install-service.sh",
+    "service:uninstall": "bash scripts/uninstall-service.sh",
+    "typecheck": "tsc --noEmit",
+    "desktop": "electron desktop",
+    "restart": "bun run build && launchctl kickstart -k gui/$(id -u)/com.example.college-dashboard",
+    "app:install": "electron-packager desktop 'College Dashboard' --platform=darwin --arch=arm64 --icon=desktop/icon.icns --app-bundle-id=com.example.college-dashboard.app --out=dist-app --overwrite --ignore='icon\\.icns' && codesign --force --deep -s - 'dist-app/College Dashboard-darwin-arm64/College Dashboard.app' && rm -rf ~/Applications/'College Dashboard.app' && ditto 'dist-app/College Dashboard-darwin-arm64/College Dashboard.app' ~/Applications/'College Dashboard.app'",
+    "test": "bun test server",
+    "mock:apply": "bun test/apply/mock-server.ts",
+    "test:apply": "electron test/apply/e2e.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

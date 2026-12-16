@@ -1,0 +1,187 @@
+% =============================================================
+% US one-page resume template
+% Adapted from the us-onepage template in MadsLorentzen/ai-job-search (MIT License).
+% Compile engine: lualatex
+% Hard page limit: 1
+%
+% DESIGN RULES (do not violate when tailoring):
+%   - Exactly one page. Never spill to page 2.
+%   - Single column only. No tables used for layout.
+%   - No photo, no date of birth, no nationality, no marital status,
+%     no headshot, no personal ID number.
+%   - Location is city + state only. No street address.
+%   - No icon fonts (fontawesome etc). Icons extract as garbage text.
+%   - Standard section headings only: Education, Experience,
+%     Projects, Technical Skills, Leadership.
+%   - No "References available upon request."
+%   - Every bullet: strong past-tense verb + what was built + result.
+% =============================================================
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[
+    left=0.55in,
+    right=0.55in,
+    top=0.5in,
+    bottom=0.5in
+]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% --- No page numbers on a one-page resume ---
+\pagestyle{empty}
+
+% --- Section headings: small caps, rule underneath, tight spacing ---
+% Bold uppercase, NOT \scshape. Small caps extract as "E DUCATION" in
+% pdftotext, which breaks parsers that look for standard section names.
+\titleformat{\section}
+    {\normalsize\bfseries}
+    {}
+    {0pt}
+    {\MakeUppercase}
+    [\vspace{-0.55em}\rule{\textwidth}{0.6pt}\vspace{-0.2em}]
+
+\titlespacing*{\section}
+    {0pt}
+    {0.75em}
+    {0.35em}
+
+% --- Tight bullet lists ---
+\setlist[itemize]{
+    leftmargin=1.1em,
+    topsep=0.15em,
+    parsep=0pt,
+    partopsep=0pt,
+    itemsep=0.12em,
+    label=\textbullet
+}
+
+% =============================================================
+% MACROS
+% =============================================================
+
+% \headerblock{Name}{contact line}
+\newcommand{\headerblock}[2]{%
+    \begin{center}
+        {\LARGE\bfseries #1}\\[0.35em]
+        {\small #2}
+    \end{center}
+    \vspace{-0.6em}
+}
+
+% \entry{Title}{Right-aligned dates}{Subtitle}{Right-aligned location}
+% \needspace keeps the title from orphaning at a page break.
+\newcommand{\entry}[4]{%
+    \needspace{3\baselineskip}%
+    \vspace{0.25em}
+    \noindent\textbf{#1}\hfill{\small #2}\\
+    \noindent\textit{\small #3}\hfill{\small #4}
+    \vspace{0.1em}
+}
+
+% \entrynosub{Title}{Right-aligned dates} -- for projects with no second line
+\newcommand{\entrynosub}[2]{%
+    \needspace{3\baselineskip}%
+    \vspace{0.25em}
+    \noindent\textbf{#1}\hfill{\small #2}
+    \vspace{0.1em}
+}
+
+% \skillrow{Category}{comma separated list}
+\newcommand{\skillrow}[2]{%
+    \noindent\textbf{#1:} #2\\[0.15em]
+}
+
+% =============================================================
+% DOCUMENT
+%
+% NOTE: every entry below is a STRUCTURAL PLACEHOLDER. Fill it from
+% the candidate profile (PROFILE_PATH) only. Never carry an example claim from a
+% template into a real application.
+% =============================================================
+
+\begin{document}
+
+\headerblock
+    {[YOUR_NAME]}
+    {[YOUR_CITY], [YOUR_STATE] $\cdot$ [YOUR_PHONE] $\cdot$ \href{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]} $\cdot$ \href{[YOUR_LINKEDIN_URL]}{linkedin.com/in/[YOUR_LINKEDIN_HANDLE]} $\cdot$ \href{[YOUR_GITHUB_URL]}{github.com/[YOUR_GITHUB_HANDLE]}}
+
+% -------------------------------------------------------------
+\section{Education}
+
+\entry
+    {[INSTITUTION]}{Expected [MONTH YEAR]}
+    {[DEGREE]; [MINOR_OR_PROGRAM]}{[CITY], [STATE]}
+
+\vspace{0.25em}
+\noindent GPA: [X.XX] / 4.00 \\[0.15em]
+\noindent \textbf{Relevant Coursework:} [COURSE_1], [COURSE_2], [COURSE_3], [COURSE_4]
+
+% -------------------------------------------------------------
+\section{Experience}
+
+\entry
+    {[COMPANY]}{[START_MONTH YEAR]--[END_MONTH YEAR]}
+    {[JOB_TITLE]}{[CITY, STATE_OR_COUNTRY]}
+\begin{itemize}
+    \item [Past-tense verb + what was built + measurable result.]
+    \item [Second achievement bullet.]
+    \item [Third achievement bullet.]
+\end{itemize}
+
+\entry
+    {[COMPANY]}{[START_MONTH YEAR]--[END_MONTH YEAR]}
+    {[JOB_TITLE]}{[CITY, STATE]}
+\begin{itemize}
+    \item [Past-tense verb + what was built + measurable result.]
+    \item [Second achievement bullet.]
+\end{itemize}
+
+\entry
+    {[COMPANY]}{[START_MONTH YEAR]--[END_MONTH YEAR]}
+    {[JOB_TITLE]}{[CITY, STATE]}
+\begin{itemize}
+    \item [Past-tense verb + what was built + measurable result.]
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{Projects}
+
+\entrynosub
+    {[PROJECT_NAME] \textnormal{--- [TECH_STACK]}}{[YEAR]}
+\begin{itemize}
+    \item [What it does + the technically interesting decision + outcome.]
+\end{itemize}
+
+\entrynosub
+    {[PROJECT_NAME] \textnormal{--- [TECH_STACK]}}{[YEAR]}
+\begin{itemize}
+    \item [What it does + the technically interesting decision + outcome.]
+\end{itemize}
+
+% -------------------------------------------------------------
+% Optional section -- include when leadership is relevant to the target role.
+% \section{Leadership}
+%
+% \entry
+%     {[ORGANIZATION]}{[START_MONTH YEAR]--[END_MONTH YEAR]}
+%     {[ROLE_TITLE]}{[CITY], [STATE]}
+% \begin{itemize}
+%     \item [Past-tense verb + what was built + measurable result.]
+% \end{itemize}
+
+% -------------------------------------------------------------
+\section{Technical Skills}
+
+\skillrow{Languages}{[LANGUAGES]}
+\skillrow{AI / ML}{[AI_ML_SKILLS]}
+\skillrow{Infrastructure}{[INFRASTRUCTURE_SKILLS]}
+
+\end{document}
